@@ -1,14 +1,15 @@
 import cv2
-import os
 from nonlinear_filters import apply_median_filter
 
 def main():
+    import os
+    print("Current working directory:", os.getcwd())
     """
     Main function to run the median filtering process.
     It loads an image, applies the filter, and saves the output.
     """
     # --- Configuration ---
-    input_image_path = 'data/input_image.jpg'
+    input_image_path = 'code/data/images.jpeg'
     output_dir = 'results'
     kernel_size = 5  # Choose an odd number
 
@@ -19,7 +20,7 @@ def main():
     try:
         # Apply the median filter
         print("Applying median filter...")
-        filtered_image = apply_median_filter(input_image_path, kernel_size)
+        filtered_image = apply_median_filter(input_image_path, 3)
 
         # Construct output file path
         base_name = os.path.basename(input_image_path).split('.')[0]

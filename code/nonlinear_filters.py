@@ -48,6 +48,5 @@ def apply_median_filter(image_path, kernel_size):
     return filtered_img
 
 if __name__ == '__main__':
-    # This block is for testing the function
-    # You can add a simple test case here if needed
-    pass
+    filtered = apply_median_filter('data/img2.jpg', 3)
+    cv2.imwrite('data/filtered_image.jpg', filtered)
